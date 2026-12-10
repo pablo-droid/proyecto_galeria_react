@@ -1,9 +1,11 @@
 import './App.css'
+import { GalleryPage } from './pages/GalleryPage'
 
 function App() {
   return (
+
     <>
-    
+    <GalleryPage/>
     </>
   )
 }
