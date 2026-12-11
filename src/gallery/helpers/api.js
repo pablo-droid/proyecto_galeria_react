@@ -10,17 +10,20 @@ export const getUnsplashData = async (query) => {
             }
         });
 
+        const data = await response.json();
+
         if (!response.ok) {
-            throw new Error(`${response.status}: ${response.errors ? response.errors.join(', ') : 'Error en la petición'}`);
+            const statusError = new Error(`${response.status}: ${data.errors ? data.errors.join(', ') : 'Error en la petición'}`);
+            statusError.hasStatus = true
+            throw statusError;
         }
 
-        const data = await response.json();
-        console.log(data)
-        return data.results;
+        return data;
 
     } catch (error) {
-        
-        throw error
-        
+        if (error?.hasStatus) {
+            throw error
+        }
+        throw new Error("Error de conexion.")
     }
 }

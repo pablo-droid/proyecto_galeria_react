@@ -7,19 +7,31 @@ export const GalleryGrid = ({ categoria, page = 1 }) => {
 
     const [stateData, setStateData] = useState([])
 
+    const [stateTotalPages, setTotalPages] = useState(page)
+
     const [stateError, setStateError] = useState('')
 
     const [statePage, setPage] = useState(page)
 
     useEffect(() => {
+        setPage(1)
+    }, [categoria])
+
+    useEffect(() => {
         const fetchData = async () => {
             try {
 
-                const results = await getUnsplashData(`search/photos?query=${categoria}&page=${statePage}&per_page=30`);
+                const {results, total_pages} = await getUnsplashData(`search/photos?query=${categoria}&page=${statePage}&per_page=5`);
+
+                if (results.length === 0) {
+                    setStateError('No se encontraron imagenes.')
+                    return;
+                }
 
                 setStateData(results)
+                setTotalPages(total_pages)
+                setStateError('')
 
-                console.log(results)
             } catch (error) {
 
                 setStateError(error.message)
@@ -43,7 +55,7 @@ export const GalleryGrid = ({ categoria, page = 1 }) => {
 
     const handleClickSiguiente = () => {
 
-        if (stateData.length !== 0) {
+        if (statePage < stateTotalPages) {
             setPage(statePage + 1)
         }
 
@@ -66,7 +78,7 @@ export const GalleryGrid = ({ categoria, page = 1 }) => {
             </div>
 
             <button onClick={handleClickAnterior}>Anterior</button>
-
+            <p>{statePage}</p>
             <button onClick={handleClickSiguiente}>Siguiente</button>
 
         </article>

@@ -8,6 +8,7 @@ export const GalleryCard = ({data}) => {
             </div>
 
             <p>{data.alt_description}</p>
+            <a href={data.links.html} target="_blank">{data.links.html}</a>
 
         </div>
 
