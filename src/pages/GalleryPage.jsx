@@ -11,7 +11,7 @@ export const GalleryPage = () => {
             <main>
                 <Formulario estado={categorias} setEstado={setCategorias}/>
 
-                <h2>IMAGENES ENCONTRADAS EN Galeria fotinguis</h2>
+                <h2>IMAGENES ENCONTRADAS</h2>
 
                 <div>
                   

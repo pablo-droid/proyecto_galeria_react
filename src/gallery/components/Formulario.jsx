@@ -4,16 +4,21 @@ export const Formulario = ({ estado, setEstado }) => {
 
         ev.preventDefault()
 
-        const nuevaBusqueda = ev.target.buscador.value
-        //     if(!estado.includes(value)){
-        //     setEstado([nuevaBusqueda,...estado])}
+        const regex = /^[a-zA-ZÀ-ÿ0-9\s_-]+$/
+        const nuevaBusqueda = ev.target.buscador.value.trim().toLowerCase()
+
+        if (!regex.test(nuevaBusqueda)) {
+            return
+        }
+
         setEstado([nuevaBusqueda, ...estado])
+        
     }
 
-return (
-    <form action="" onSubmit={handleClick}>
-        <input type="text" placeholder="Mecha" name="buscador" />
-        <input type="submit" />
-    </form>
-)
+    return (
+        <form action="" onSubmit={handleClick}>
+            <input type="text" placeholder="Mecha" name="buscador" />
+            <input type="submit" />
+        </form>
+    )
 }
