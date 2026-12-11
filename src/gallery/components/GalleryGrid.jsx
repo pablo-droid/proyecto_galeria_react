@@ -1,14 +1,18 @@
-export const GalleryGrid = ({categorias}) => {
-    console.log(categorias)
+import { GalleryCard } from "./GalleryCard"
+
+export const GalleryGrid = ({categoria}) => {
+    const imagenes = ['perro', 'perro1', 'perro2', 'perro3' ]
 
     return (
         <article>
-            <h3>perros</h3>
+            <h3>{categoria}</h3>
             <div>
-                <p>perro1</p>
-                <p>perro2</p>
-                <p>perro3</p>
+                {imagenes.map((imagen) => {
+                    return <GalleryCard data = {imagen} key={imagen.id}/>
+                })}
+              
             </div>
-        </article>)
+        </article>
+        )
 }
 

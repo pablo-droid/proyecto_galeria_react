@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Formulario } from "../gallery/components/Formulario";
 import { GalleryGrid } from "../gallery/components/GalleryGrid";
+import { filtrarDuplicados } from "../gallery/components/helpers/arrayHelpers";
 
 export const GalleryPage = () => {
     const [categorias, setCategorias] = useState([])
@@ -11,12 +12,13 @@ export const GalleryPage = () => {
                 <Formulario estado={categorias} setEstado={setCategorias}/>
 
                 <h2>IMAGENES ENCONTRADAS EN Galeria fotinguis</h2>
+
                 <div>
-
-                <GalleryGrid categorias={categorias}/>
-                    
-
-                   
+                  
+                {filtrarDuplicados(categorias).map((categoria) => {
+                    return <GalleryGrid categoria = {categoria} key={categoria}/>
+                })}
+ 
                 </div>
 
 
