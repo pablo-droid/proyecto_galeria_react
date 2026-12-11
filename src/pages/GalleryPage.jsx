@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Formulario } from "../gallery/components/Formulario";
 import { GalleryGrid } from "../gallery/components/GalleryGrid";
-import { filtrarDuplicados } from "../gallery/components/helpers/arrayHelpers";
+import { filtrarDuplicados } from "../gallery/helpers/arrayHelpers";
 
 export const GalleryPage = () => {
     const [categorias, setCategorias] = useState([])

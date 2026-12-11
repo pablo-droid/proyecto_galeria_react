@@ -15,7 +15,7 @@ export const getUnsplashData = async (query) => {
         }
 
         const data = await response.json();
-
+        console.log(data)
         return data.results;
 
     } catch (error) {
