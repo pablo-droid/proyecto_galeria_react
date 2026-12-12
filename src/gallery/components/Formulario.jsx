@@ -18,7 +18,7 @@ export const Formulario = ({ estado, setEstado }) => {
     return (
         <form action="" onSubmit={handleClick}>
             <input type="text" placeholder="Mecha" name="buscador" />
-            <input type="submit" />
+            <input type="submit" value="Buscar" />
         </form>
     )
 }
