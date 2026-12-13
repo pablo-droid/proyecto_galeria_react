@@ -4,9 +4,17 @@ import { GalleryPage } from './pages/GalleryPage'
 function App() {
   return (
 
-    <>
-    <GalleryPage/>
-    </>
+    <div className='paginaPrincipal'>
+      
+      
+      <GalleryPage/>
+    
+    
+    </div>
+
+
+    
+    
   )
 }
 

@@ -1,0 +1,19 @@
+/* Todo lo que mida ancho incluirá también su padding y borde */
+* {
+  box-sizing: border-box;
+}
+
+/* La base de la página */
+body {
+  margin: 0;
+  font-family: sans-serif;
+  line-height: 1.5;
+  background: rgb(183, 183, 170);
+  color: black;
+}
+
+/* Botones e inputs usan la misma letra que el resto */
+button,
+input {
+  font: inherit;
+}

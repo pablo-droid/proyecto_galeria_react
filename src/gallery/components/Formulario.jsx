@@ -1,3 +1,5 @@
+import './Formulario.css'
+
 export const Formulario = ({ estado, setEstado }) => {
 
     const handleClick = (ev) => {
@@ -16,7 +18,7 @@ export const Formulario = ({ estado, setEstado }) => {
     }
 
     return (
-        <form action="" onSubmit={handleClick}>
+        <form className="buscador" action="" onSubmit={handleClick}>
             <input type="text" placeholder="Mecha" name="buscador" />
             <input type="submit" value="Buscar" />
         </form>

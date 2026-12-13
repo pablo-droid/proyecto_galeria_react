@@ -1,0 +1,4 @@
+.paginaPrincipal {
+    display: flex; /* contenedor flex */
+    flex-direction: column;  /* header arriba, main en medio, footer abajo */
+}

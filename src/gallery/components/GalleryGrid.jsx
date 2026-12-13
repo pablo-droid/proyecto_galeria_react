@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { GalleryCard } from "./GalleryCard"
 import { getUnsplashData } from "../helpers/api";
+import './GalleryGrid.css'
 
 
 export const GalleryGrid = ({ categoria, page = 1 }) => {
@@ -64,13 +65,13 @@ export const GalleryGrid = ({ categoria, page = 1 }) => {
 
     return (
 
-        <article>
+        <article className="galeria">
 
-            <h3>{categoria}</h3>
+            <h3 className="categoria-titulo">{categoria}</h3>
 
             <p>{stateError}</p>
 
-            <div>
+            <div className="imagen">
                 {stateData.map((imageData) => {
                     return <GalleryCard data={imageData} key={imageData.id} />
                 })}
