@@ -19,6 +19,7 @@ export const GalleryGrid = ({ categoria, page = 1 }) => {
     }, [categoria])
 
     useEffect(() => {
+        
         const fetchData = async () => {
             try {
 
